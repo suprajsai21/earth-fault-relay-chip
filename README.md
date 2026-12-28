@@ -4,7 +4,9 @@ A power-line protection relay designed as digital hardware in SystemVerilog. It 
 
 When a line touches the ground, the relay must open the right breaker within a fraction of a second, and stay quiet for faults anywhere else.
 
-![Relay A during a fault: it trips 108 ms after the fault starts](docs/images/trip.svg)
+![Map of the relay placed on an FPGA, with its three blocks in different colours](docs/images/chip.svg)
+
+*The relay on an iCE40 FPGA, drawn from the tools' real placement. Each small bar is one logic cell.*
 
 ## Results
 
@@ -15,10 +17,14 @@ When a line touches the ground, the relay must open the right breaker within a f
 | **Fault on either neighbouring line** | No false trip |
 | **Fault on a distant line** | No false trip |
 | **Permanent fault** | Trips, recloses after 2 s, trips again |
-| **Size on an iCE40 HX8K FPGA** | 2,457 of 7,680 logic cells and 2 RAM blocks |
-| **Speed on that FPGA** | Up to 60 MHz. It needs 16 MHz |
+| **Size on an iCE40 HX8K FPGA** | 2,460 of 7,680 logic cells and 2 RAM blocks |
+| **Speed on that FPGA** | Up to 61 MHz. It needs 16 MHz |
 
 Trip times come from simulating the hardware with generated fault signals. Size and speed come from the FPGA tools' reports. It hasn't been run on a physical board.
+
+This is the first fault, seen by relay A:
+
+![Relay A during a fault: it trips 108 ms after the fault starts](docs/images/trip.svg)
 
 ## How it works
 
@@ -76,6 +82,8 @@ python run.py
 ```
 
 It takes about two minutes. To run one part, add its name: `lint`, `model`, `measure`, `trip`, `faults`, `top`, `formal` or `fpga`.
+
+To redraw the pictures, run `python model/draw_chip.py` and `python model/draw_waveform.py` afterwards.
 
 ## Files
 

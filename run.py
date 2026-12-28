@@ -157,9 +157,10 @@ def test_formal():
 
 
 def test_fpga():
+    # Blocks are optimised separately and joined at the end, so every placed cell can be traced to its block
     src = ' '.join(RTL)
-    sh('yosys', '-q', '-l', BUILD / 'yosys.log', '-p', f'read_verilog -sv {src}; synth_ice40 -top relay_top -json build/top.json; tee -o build/size.txt stat')
-    log = sh('nextpnr-ice40', '--hx8k', '--package', 'ct256', '--json', 'build/top.json', '--freq', '16', '--seed', '1', '--pcf-allow-unconstrained')
+    sh('yosys', '-q', '-l', BUILD / 'yosys.log', '-p', f'read_verilog -sv {src}; synth_ice40 -top relay_top -noflatten; flatten; opt_clean; write_json build/top.json; tee -o build/size.txt stat')
+    log = sh('nextpnr-ice40', '--hx8k', '--package', 'ct256', '--json', 'build/top.json', '--write', 'build/placed.json', '--freq', '16', '--seed', '1', '--pcf-allow-unconstrained')
     (BUILD / 'nextpnr.log').write_text(log, encoding='utf-8')
     cells = re.findall(r'ICESTORM_LC:\s*(\d+)/\s*(\d+)', log)[-1]
     ram = re.findall(r'ICESTORM_RAM:\s*(\d+)/', log)[-1]
