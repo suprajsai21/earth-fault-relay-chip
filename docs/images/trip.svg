@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Relay A during a fault: phase current rises, measured 3I0 passes the stage I setting, and the relay trips 108 ms after the fault">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Relay A during a fault: phase current rises, measured 3I0 passes the stage I setting, and the relay trips 108 ms after the fault">
 <rect width="860" height="500" fill="#ffffff"/>
 <text x="70.0" y="38.0" fill="#191919" font-size="14" text-anchor="start" font-weight="600">Phase A current at the relay (amps, secondary)</text>
 <line x1="70" x2="830" y1="170.0" y2="170.0" stroke="#e4e4e4"/>

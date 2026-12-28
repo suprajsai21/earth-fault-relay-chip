@@ -15,7 +15,7 @@ for r in rows[:ticks(T1) + 1]:
     size.append(math.hypot(m.ir, m.ii) / (1 << SHIFT) / 64 / 32768 * I_FULL / math.sqrt(2))
 span = range(ticks(T0), ticks(T1) + 1)
 x = lambda t: LEFT + (t - T0) / (T1 - T0) * (W - LEFT - RIGHT)
-out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" '
+out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="500" viewBox="0 0 {W} 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" '
        'aria-label="Relay A during a fault: phase current rises, measured 3I0 passes the stage I setting, and the relay trips 108 ms after the fault">',
        f'<rect width="{W}" height="500" fill="#ffffff"/>']
 text = lambda px, py, s, c=SOFT, size=13, a='start', w=400: out.append(f'<text x="{px:.1f}" y="{py:.1f}" fill="{c}" font-size="{size}" text-anchor="{a}" font-weight="{w}">{s}</text>')
